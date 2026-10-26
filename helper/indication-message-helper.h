@@ -32,12 +32,11 @@ namespace ns3 {
 class IndicationMessageHelper : public Object
 {
 public:
-  enum class IndicationMessageType { CuCp = 0, CuUp = 1, Du = 2 };
+  enum class IndicationMessageType { CuCp = 0, CuUp = 1, Du = 2 , eNB =3, gNB =4}; // UPDATE 1111
   IndicationMessageHelper (IndicationMessageType type, bool isOffline, bool reducedPmValues);
-
   ~IndicationMessageHelper ();
-
-  Ptr<KpmIndicationMessage> CreateIndicationMessage ();
+  // update 1029
+  Ptr<KpmIndicationMessage> CreateIndicationMessage (const std::string &targetType = "ue");
 
   bool const &
   IsOffline () const
@@ -46,17 +45,10 @@ public:
   }
 
 protected:
-  void FillBaseCuUpValues (std::string plmId);
-
-  void FillBaseCuCpValues (uint16_t numActiveUes);
-
   IndicationMessageType m_type;
   bool m_offline;
   bool m_reducedPmValues;
   KpmIndicationMessage::KpmIndicationMessageValues m_msgValues;
-  Ptr<OCuUpContainerValues> m_cuUpValues;
-  Ptr<OCuCpContainerValues> m_cuCpValues;
-  Ptr<ODuContainerValues> m_duValues;
 };
 
 } // namespace ns3

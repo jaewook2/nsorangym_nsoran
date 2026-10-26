@@ -3,6 +3,7 @@
  * Copyright (c) 2022 Northeastern University
  * Copyright (c) 2022 Sapienza, University of Rome
  * Copyright (c) 2022 University of Padova
+ *   Copyright (c) 2024 Orange Innovation Egypt
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 as
@@ -20,6 +21,9 @@
  * Author: Andrea Lacava <thecave003@gmail.com>
  *		   Tommaso Zugno <tommasozugno@gmail.com>
  *		   Michele Polese <michele.polese@gmail.com>
+ *       Mostafa Ashraf <mostafa.ashraf.ext@orange.com>
+ *       Aya Kamal <aya.kamal.ext@orange.com>
+ *       Abdelrhman Soliman <abdelrhman.soliman.ext@orange.com>
  */
 
 #ifndef KPM_FUNCTION_DESCRIPTION_H
@@ -32,19 +36,28 @@ extern "C" {
   #include "E2SM-KPM-RANfunction-Description.h"
   #include "E2SM-KPM-IndicationHeader.h"
   #include "E2SM-KPM-IndicationMessage.h"
-  #include "RAN-Container.h"
-  #include "PF-Container.h"
-  #include "OCUUP-PF-Container.h"
-  #include "PF-ContainerListItem.h"
+ // #include "RAN-Container.h"
+  //#include "PF-Container.h"
+  ///#include "OCUUP-PF-Container.h"
+  //#include "PF-ContainerListItem.h"
   #include "asn1c-types.h"
+  #include "MeasurementInfo-Action-Item.h"
 }
 
+
 namespace ns3 {
+
+
+typedef struct
+{
+  uint8_t *buf;
+  size_t len;
+} Bytee_array_t;
 
   class KpmFunctionDescription : public FunctionDescription
   {
   public:
-    KpmFunctionDescription ();
+    KpmFunctionDescription (int nb_type);
     ~KpmFunctionDescription ();
     
   private:
@@ -53,7 +66,8 @@ namespace ns3 {
     *
     * \param kpmFunctionDescription the RAN Function Description item
     */
-    void FillAndEncodeKpmFunctionDescription (E2SM_KPM_RANfunction_Description_t* descriptor);
+    OCTET_STRING cp_str_to_ba(const char* str);
+    void FillAndEncodeKpmFunctionDescription (E2SM_KPM_RANfunction_Description_t* descriptor, int nb_type);
     void Encode (E2SM_KPM_RANfunction_Description_t* descriptor);
   };
   
