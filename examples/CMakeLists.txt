@@ -4,6 +4,7 @@ set(examples
     oran-interface-example
     encode-decode-indication
     ric-control-function-desc
+    ccc-control-decode
     ric-indication-messages
     test-wrappers
 )

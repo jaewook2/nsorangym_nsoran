@@ -297,7 +297,12 @@ KpmFunctionDescription::FillAndEncodeKpmFunctionDescription (
     MeasurementInfo_Action_List_t* measInfo_Action_List_ue_gnb =
       (MeasurementInfo_Action_List_t*)calloc(1, sizeof(MeasurementInfo_Action_List_t));
 
-  for (int i = 0; i < NUMBER_MEASUREMENTS_UE_GNB; i++) {
+  // Advertise the same count as the LTE list. The full gNB list makes E2
+  // Setup 8356 bytes, and this RIC's e2term never forwards that to e2mgr.
+  const int advertisedUeGnb = NUMBER_MEASUREMENTS_UE_GNB < NUMBER_MEASUREMENTS_UE_LTE
+                                  ? NUMBER_MEASUREMENTS_UE_GNB
+                                  : NUMBER_MEASUREMENTS_UE_LTE;
+  for (int i = 0; i < advertisedUeGnb; i++) {
     uint8_t* metrics = (uint8_t *)performance_measurements_ue_gnb[i];
     MeasurementInfo_Action_Item_t* measItem =
         (MeasurementInfo_Action_Item_t*)calloc(1, sizeof(MeasurementInfo_Action_Item_t));
@@ -334,7 +339,10 @@ KpmFunctionDescription::FillAndEncodeKpmFunctionDescription (
   MeasurementInfo_Action_List_t* measInfo_Action_List_cell_gnb =
       (MeasurementInfo_Action_List_t*)calloc(1, sizeof(MeasurementInfo_Action_List_t));
 
-  for (int i = 0; i < NUMBER_MEASUREMENTS_CELL_GNB; i++) {
+  const int advertisedCellGnb = NUMBER_MEASUREMENTS_CELL_GNB < NUMBER_MEASUREMENTS_CELL_LTE
+                                     ? NUMBER_MEASUREMENTS_CELL_GNB
+                                     : NUMBER_MEASUREMENTS_CELL_LTE;
+  for (int i = 0; i < advertisedCellGnb; i++) {
     uint8_t* metrics = (uint8_t *)performance_measurements_cell_gnb[i];
     MeasurementInfo_Action_Item_t* measItem =
         (MeasurementInfo_Action_Item_t*)calloc(1, sizeof(MeasurementInfo_Action_Item_t));
